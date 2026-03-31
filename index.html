@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Monthly Plan</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            –bg: #021628;
+            –surface: #042038;
+            –surface2: #062a48;
+            –border: #0d3a5c;
+            –accent: #00e5ff;
+            –accent2: #ff6b35;
+            –accent3: #7ee8fa;
+            –text: #e8f4f8;
+            –muted: #5a8fa8;
+            –business: #00e5ff;
+            –school: #7ee8fa;
+            –coding: #ff6b35;
+            –lifestyle: #c084fc;
+            –relationship: #ff85a1;
+        }
+
+        body {
+            background: var(–bg);
+            color: var(–text);
+            font-family: ‘DM Mono’, monospace;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: ‘’;
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(ellipse at 10% 0%, rgba(0, 100, 180, 0.25) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 100%, rgba(0, 60, 120, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0, 80, 140, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            margin-bottom: 48px;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .header-tag {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            color: var(–accent);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            font-family: ‘Syne’, sans-serif;
+            font-size: clamp(32px, 6vw, 56px);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+
+        .header h1 span {
+            color: var(–accent);
+        }
+
+        .header-sub {
+            margin-top: 16px;
+            color: var(–muted);
+            font-size: 13px;
+            line-height: 1.6;
+            max-width: 520px;
+        }
+
+        .version-badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 4px 10px;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            border-radius: 2px;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            color: var(–accent);
+            text-transform: uppercase;
+        }
+
+        .priority-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            animation: fadeUp 0.6s 0.1s ease both;
+        }
+
+        .priority-pill {
+            padding: 6px 14px;
+            border-radius: 2px;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .pill-1 {
+            background: var(–business);
+            color: #021628;
+        }
+
+        .pill-2 {
+            background: var(–school);
+            color: #000;
+        }
+
+        .pill-3 {
+            background: var(–coding);
+            color: #000;
+        }
+
+        .pill-4 {
+            background: var(–lifestyle);
+            color: #000;
+        }
+
+        .pill-5 {
+            background: var(–relationship);
+            color: #000;
+        }
+
+        .section-title {
+            font-family: ‘Syne’, sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(–muted);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::after {
+            content: ‘’;
+            flex: 1;
+            height: 1px;
+            background: var(–border);
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 40px;
+            animation: fadeUp 0.6s 0.2s ease both;
+        }
+
+        .rule-card {
+            background: var(–surface);
+            border: 1px solid var(–border);
+            padding: 18px;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rule-card::before {
+            content: ‘’;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+        }
+
+        .rule-card.yellow::before {
+            background: var(–accent);
+        }
+
+        .rule-card.blue::before {
+            background: var(–accent3);
+        }
+
+        .rule-card.orange::before {
+            background: var(–accent2);
+        }
+
+        .rule-card.purple::before {
+            background: var(–lifestyle);
+        }
+
+        .rule-card.pink::before {
+            background: var(–relationship);
+        }
+
+        .rule-icon {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .rule-label {
+            font-size: 10px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(–muted);
+            margin-bottom: 4px;
+        }
+
+        .rule-value {
+            font-family: ‘Syne’, sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(–text);
+        }
+
+        .rule-note {
+            font-size: 11px;
+            color: var(–muted);
+            margin-top: 4px;
+            line-height: 1.5;
+        }
+
+        /* Tabs */
+        .schedule-block {
+            margin-bottom: 40px;
+            animation: fadeUp 0.6s 0.3s ease both;
+        }
+
+        .day-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .day-tab {
+            padding: 8px 14px;
+            font-family: ‘DM Mono’, monospace;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: 1px solid var(–border);
+            background: transparent;
+            color: var(–muted);
+            border-radius: 2px;
+            transition: all 0.2s;
+        }
+
+        .day-tab:hover {
+            color: var(–text);
+            border-color: #444;
+        }
+
+        .day-tab.active {
+            background: var(–accent);
+            color: #000;
+            border-color: var(–accent);
+            font-weight: 500;
+        }
+
+        .day-tab.weekend.active {
+            background: var(–lifestyle);
+            border-color: var(–lifestyle);
+        }
+
+        .schedule-view {
+            display: none;
+        }
+
+        .schedule-view.active {
+            display: block;
+        }
+
+        .time-blocks {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .time-row {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 12px;
+            align-items: stretch;
+        }
+
+        .time-label {
+            font-size: 11px;
+            color: var(–muted);
+            padding-top: 14px;
+            text-align: right;
+            letter-spacing: 0.05em;
+        }
+
+        .time-block {
+            padding: 13px 18px;
+            border-radius: 3px;
+            border: 1px solid transparent;
+            transition: transform 0.15s;
+            cursor: default;
+        }
+
+        .time-block:hover {
+            transform: translateX(4px);
+        }
+
+        .time-block.business {
+            background: rgba(0, 229, 255, 0.06);
+            border-color: rgba(0, 229, 255, 0.2);
+        }
+
+        .time-block.school {
+            background: rgba(71, 200, 255, 0.06);
+            border-color: rgba(71, 200, 255, 0.2);
+        }
+
+        .time-block.coding {
+            background: rgba(255, 107, 53, 0.06);
+            border-color: rgba(255, 107, 53, 0.2);
+        }
+
+        .time-block.lifestyle {
+            background: rgba(192, 132, 252, 0.06);
+            border-color: rgba(192, 132, 252, 0.2);
+        }
+
+        .time-block.relationship {
+            background: rgba(255, 133, 161, 0.06);
+            border-color: rgba(255, 133, 161, 0.2);
+        }
+
+        .time-block.travel {
+            background: rgba(255, 200, 71, 0.04);
+            border-color: rgba(255, 200, 71, 0.15);
+        }
+
+        .time-block.buffer {
+            background: rgba(255, 255, 255, 0.02);
+            border-color: rgba(255, 255, 255, 0.06);
+        }
+
+        .time-block.sleep {
+            background: rgba(255, 255, 255, 0.01);
+            border-color: rgba(255, 255, 255, 0.04);
+        }
+
+        .block-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .business .block-dot {
+            background: var(–business);
+        }
+
+        .school .block-dot {
+            background: var(–school);
+        }
+
+        .coding .block-dot {
+            background: var(–coding);
+        }
+
+        .lifestyle .block-dot {
+            background: var(–lifestyle);
+        }
+
+        .relationship .block-dot {
+            background: var(–relationship);
+        }
+
+        .travel .block-dot {
+            background: #ffc847;
+        }
+
+        .buffer .block-dot {
+            background: #444;
+        }
+
+        .sleep .block-dot {
+            background: #333;
+        }
+
+        .block-name {
+            font-family: ‘Syne’, sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(–text);
+        }
+
+        .block-detail {
+            font-size: 11px;
+            color: var(–muted);
+            margin-top: 3px;
+            line-height: 1.5;
+        }
+
+        .block-tag {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 2px;
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-left: 8px;
+            vertical-align: middle;
+            font-weight: 500;
+        }
+
+        .tag-gf {
+            background: rgba(255, 133, 161, 0.2);
+            color: var(–relationship);
+        }
+
+        .tag-peak {
+            background: rgba(0, 229, 255, 0.15);
+            color: var(–business);
+        }
+
+        /* Weekly overview */
+        .weekly-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            margin-bottom: 40px;
+            animation: fadeUp 0.6s 0.4s ease both;
+        }
+
+        .week-col {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .week-day-label {
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(–muted);
+            text-align: center;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(–border);
+            margin-bottom: 4px;
+        }
+
+        .week-block {
+            height: 26px;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+
+        .week-block:hover {
+            opacity: 0.7;
+        }
+
+        .week-block.b {
+            background: rgba(0, 229, 255, 0.15);
+            color: var(–business);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+        }
+
+        .week-block.s {
+            background: rgba(71, 200, 255, 0.15);
+            color: var(–school);
+            border: 1px solid rgba(71, 200, 255, 0.2);
+        }
+
+        .week-block.c {
+            background: rgba(255, 107, 53, 0.15);
+            color: var(–coding);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .week-block.l {
+            background: rgba(192, 132, 252, 0.15);
+            color: var(–lifestyle);
+            border: 1px solid rgba(192, 132, 252, 0.2);
+        }
+
+        .week-block.g {
+            background: rgba(255, 133, 161, 0.15);
+            color: var(–relationship);
+            border: 1px solid rgba(255, 133, 161, 0.2);
+        }
+
+        .week-block.t {
+            background: rgba(255, 200, 71, 0.1);
+            color: #ffc847;
+            border: 1px solid rgba(255, 200, 71, 0.15);
+        }
+
+        .week-block.r {
+            background: rgba(255, 255, 255, 0.03);
+            color: #444;
+            border: 1px solid var(–border);
+        }
+
+        .week-block.v {
+            background: rgba(255, 200, 71, 0.1);
+            color: #ffc847;
+            border: 1px solid rgba(255, 200, 71, 0.2);
+        }
+
+        /* Rules */
+        .monthly-rules {
+            margin-bottom: 40px;
+            animation: fadeUp 0.6s 0.5s ease both;
+        }
+
+        .rule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .rule-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 16px;
+            background: var(–surface);
+            border: 1px solid var(–border);
+            border-radius: 3px;
+        }
+
+        .rule-num {
+            font-family: ‘Syne’, sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(–border);
+            min-width: 28px;
+            line-height: 1;
+        }
+
+        .rule-text {
+            font-size: 12px;
+            line-height: 1.7;
+            color: var(–muted);
+        }
+
+        .rule-text strong {
+            color: var(–text);
+            font-weight: 500;
+        }
+
+        .legend {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+            animation: fadeUp 0.6s 0.15s ease both;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            color: var(–muted);
+        }
+
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 1px;
+        }
+
+        .footer-note {
+            margin-top: 48px;
+            padding: 20px;
+            border: 1px solid var(–border);
+            border-radius: 3px;
+            font-size: 12px;
+            color: var(–muted);
+            line-height: 1.7;
+            animation: fadeUp 0.6s 0.6s ease both;
+        }
+
+        .footer-note strong {
+            color: var(–accent);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .time-row {
+                grid-template-columns: 70px 1fr;
+            }
+
+            .weekly-grid {
+                gap: 4px;
+            }
+
+            .week-block {
+                font-size: 7px;
+                height: 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="header">
+            <div class="header-tag">// Personal Monthly Plan — Updated v2</div>
+            <h1>YOUR<br><span>SYSTEM.</span></h1>
+            <p class="header-sub">Now updated with your real class schedule, travel time, and relationship. Built around
+                the actual you — not an assumption.</p>
+            <div class="version-badge">✦ Updated with class times + girlfriend time</div>
+        </div>
+
+        <div class="priority-bar">
+            <span class="priority-pill pill-1">① Business</span>
+            <span class="priority-pill pill-2">② School</span>
+            <span class="priority-pill pill-3">③ Coding</span>
+            <span class="priority-pill pill-4">④ Lifestyle</span>
+            <span class="priority-pill pill-5">⑤ Relationship</span>
+        </div>
+
+        <div class="section-title">Your Foundations</div>
+        <div class="rules-grid">
+            <div class="rule-card yellow">
+                <div class="rule-icon">🧠</div>
+                <div class="rule-label">Focus Window</div>
+                <div class="rule-value">1 Hour Max</div>
+                <div class="rule-note">Work in 60min blocks. Quality drops after.</div>
+            </div>
+            <div class="rule-card blue">
+                <div class="rule-icon">⚡</div>
+                <div class="rule-label">Peak Zone</div>
+                <div class="rule-value">7AM — 12PM</div>
+                <div class="rule-note">Hardest work goes here without exception.</div>
+            </div>
+            <div class="rule-card orange">
+                <div class="rule-icon">🌙</div>
+                <div class="rule-label">Sleep Cutoff</div>
+                <div class="rule-value">11PM Hard Stop</div>
+                <div class="rule-note">Past 11 costs you half your next day.</div>
+            </div>
+            <div class="rule-card purple">
+                <div class="rule-icon">🗑️</div>
+                <div class="rule-label">Brain Dump</div>
+                <div class="rule-value">Before Every Session</div>
+                <div class="rule-note">5mins to empty your head. Clears the mental queue.</div>
+            </div>
+            <div class="rule-card pink">
+                <div class="rule-icon">💬</div>
+                <div class="rule-label">Girlfriend</div>
+                <div class="rule-value">In-Between Breaks</div>
+                <div class="rule-note">Check-ins live naturally in your breaks — not interrupting deep work.</div>
+            </div>
+        </div>
+
+        <!-- Schedule -->
+
+        <div class="section-title">Daily Schedule</div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-dot" style="background:var(--business)"></div>Business
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background:var(--school)"></div>School
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background:var(--coding)"></div>Coding
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background:var(--lifestyle)"></div>Lifestyle
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background:var(--relationship)"></div>Relationship
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background:#ffc847"></div>Travel
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background:#333;border:1px solid #444"></div>Buffer/Rest
+            </div>
+        </div>
+
+        <div class="schedule-block">
+            <div class="day-tabs">
+                <button class="day-tab active" onclick="showDay('monday', this)">Monday</button>
+                <button class="day-tab" onclick="showDay('tuesday', this)">Tuesday</button>
+                <button class="day-tab" onclick="showDay('wednesday', this)">Wednesday</button>
+                <button class="day-tab" onclick="showDay('thursday', this)">Thursday</button>
+                <button class="day-tab" onclick="showDay('friday', this)">Friday</button>
+                <button class="day-tab weekend" onclick="showDay('saturday', this)">Saturday</button>
+                <button class="day-tab weekend" onclick="showDay('sunday', this)">Sunday</button>
+            </div>
+
+            ```
+            <!-- MONDAY — No class -->
+            <div class="schedule-view active" id="day-monday">
+                <div class="time-blocks">
+                    <div class="time-row">
+                        <div class="time-label">6:00 AM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(255,220,100,0.06);border-color:rgba(255,220,100,0.2)"><span
+                                class="block-dot" style="background:#ffd964"></span><span class="block-name">Fajr Prayer
+                                🤲</span>
+                            <div class="block-detail">Start the day with prayer. Sets the tone before anything else.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">6:20 AM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Wake Up +
+                                Brain Dump</span>
+                            <div class="block-detail">5 mins writing everything in your head. No phone. Clear the queue.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">6:45 AM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(126,232,250,0.06);border-color:rgba(126,232,250,0.15)"><span
+                                class="block-dot" style="background:#7ee8fa"></span><span class="block-name">Meditation
+                                — 10 mins</span>
+                            <div class="block-detail">Before work, every day. Primes your mind and focus before the
+                                session ahead.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">7:00 AM</div>
+                        <div class="time-block business"><span class="block-dot"></span><span
+                                class="block-name">Business — Imperial Academy <span
+                                    class="block-tag tag-peak">Peak</span></span>
+                            <div class="block-detail">1 hour. Sharpest mind goes to your #1 priority. No distractions —
+                                this is sacred time.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">8:00 AM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Break +
+                                GF Check-in <span class="block-tag tag-gf">♥</span></span>
+                            <div class="block-detail">Eat, reset. Natural moment to connect with your girlfriend before
+                                next block.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">8:30 AM</div>
+                        <div class="time-block business"><span class="block-dot"></span><span
+                                class="block-name">Business — Round 2 <span
+                                    class="block-tag tag-peak">Peak</span></span>
+                            <div class="block-detail">No class today. Business gets a second hour — apply, implement, or
+                                go deeper on what you learned.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">9:30 AM</div>
+                        <div class="time-block school"><span class="block-dot"></span><span class="block-name">School
+                                Work / Assignments</span>
+                            <div class="block-detail">Still in peak zone. Tackle school tasks, reading, or revision
+                                while brain is sharp.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">11:00 AM</div>
+                        <div class="time-block coding"><span class="block-dot"></span><span class="block-name">Coding
+                                Project</span>
+                            <div class="block-detail">1 hour at the tail of your peak. Good energy for building and
+                                creating.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">12:00 PM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Lunch +
+                                GF Check-in <span class="block-tag tag-gf">♥</span></span>
+                            <div class="block-detail">Real break. Eat well. Natural midday check-in moment.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">2:00 PM</div>
+                        <div class="time-block lifestyle"><span class="block-dot"></span><span
+                                class="block-name">Exercise</span>
+                            <div class="block-detail">Afternoon physical reset. Body is good — use it.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">4:00 PM</div>
+                        <div class="time-block lifestyle"><span class="block-dot"></span><span
+                                class="block-name">Reading / Research</span>
+                            <div class="block-detail">Business-related first. Then free reading. 45–60 mins.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">5:00 PM</div>
+                        <div class="time-block relationship"><span class="block-dot"></span><span
+                                class="block-name">Quality GF Time <span class="block-tag tag-gf">♥</span></span>
+                            <div class="block-detail">Dedicated connection time. Call, talk, whatever works for you
+                                both. This is real relationship investment.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">6:30 PM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Free Time
+                                / Wind Down</span>
+                            <div class="block-detail">No obligations. You've done serious work today. Enjoy the evening.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">10:00 PM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(255,220,100,0.06);border-color:rgba(255,220,100,0.2)"><span
+                                class="block-dot" style="background:#ffd964"></span><span class="block-name">Isha Prayer
+                                + Journaling 📓</span>
+                            <div class="block-detail">Isha prayer then journal — reflect on the day, what went well,
+                                what didn't, how you feel. 10–15 mins. Closes the day properly.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">10:30 PM</div>
+                        <div class="time-block sleep"><span class="block-dot"></span><span class="block-name">Wind Down
+                                → Bed by 11PM</span>
+                            <div class="block-detail">Hard stop. Tomorrow's Tuesday — class day — protect that morning
+                                hour.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TUESDAY — Class 9AM–1PM, leave by 7:50AM -->
+            <div class="schedule-view" id="day-tuesday">
+                <div class="time-blocks">
+                    <div class="time-row">
+                        <div class="time-label">6:00 AM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(255,220,100,0.06);border-color:rgba(255,220,100,0.2)"><span
+                                class="block-dot" style="background:#ffd964"></span><span class="block-name">Fajr Prayer
+                                🤲</span>
+                            <div class="block-detail">Start the day with prayer — especially important on class days to
+                                ground yourself.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">6:20 AM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Wake Up +
+                                Brain Dump</span>
+                            <div class="block-detail">5 mins. Clear your head before the day. Important — your brain
+                                will be busy all day.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">6:45 AM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(126,232,250,0.06);border-color:rgba(126,232,250,0.15)"><span
+                                class="block-dot" style="background:#7ee8fa"></span><span class="block-name">Meditation
+                                — 10 mins</span>
+                            <div class="block-detail">Before work, every day. Especially useful on class days — centers
+                                you before a long morning.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">7:00 AM</div>
+                        <div class="time-block business"><span class="block-dot"></span><span
+                                class="block-name">Business — Imperial Academy <span
+                                    class="block-tag tag-peak">Peak</span></span>
+                            <div class="block-detail">You only have 50 mins before you need to leave. Make it count.
+                                Even half a lesson moves you forward.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">7:50 AM</div>
+                        <div class="time-block travel"><span class="block-dot"></span><span class="block-name">Leave for
+                                School</span>
+                            <div class="block-detail">40 min journey + 30 min buffer. You leave at 7:50 to arrive by
+                                8:30 — ready before 9AM class.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">9:00 AM</div>
+                        <div class="time-block school"><span class="block-dot"></span><span class="block-name">Class —
+                                9AM to 1PM</span>
+                            <div class="block-detail">Full engagement. You're here — be present. GF check-in during any
+                                class break.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">1:00 PM</div>
+                        <div class="time-block travel"><span class="block-dot"></span><span class="block-name">Travel
+                                Home</span>
+                            <div class="block-detail">~40 mins back. Decompress — don't force productivity here. Listen
+                                to something light.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">2:00 PM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span
+                                class="block-name">Decompress + Eat</span>
+                            <div class="block-detail">Brain is drained. Body is fine. Don't fight it — eat, rest, reset
+                                for 30–45 mins.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">3:00 PM</div>
+                        <div class="time-block lifestyle"><span class="block-dot"></span><span
+                                class="block-name">Exercise</span>
+                            <div class="block-detail">Body is good — gym now. This actually helps the mental drain
+                                recover faster.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">5:00 PM</div>
+                        <div class="time-block relationship"><span class="block-dot"></span><span
+                                class="block-name">Quality GF Time <span class="block-tag tag-gf">♥</span></span>
+                            <div class="block-detail">Post-gym, you're feeling better. Good moment for a proper
+                                conversation and connection.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">6:30 PM</div>
+                        <div class="time-block lifestyle"><span class="block-dot"></span><span class="block-name">Light
+                                Reading / Research</span>
+                            <div class="block-detail">Keep it light — no heavy mental work. Enjoyable reading only on
+                                class days.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">7:30 PM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Free
+                                Time</span>
+                            <div class="block-detail">You've done enough today. Rest is productive too.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">10:00 PM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(255,220,100,0.06);border-color:rgba(255,220,100,0.2)"><span
+                                class="block-dot" style="background:#ffd964"></span><span class="block-name">Isha Prayer
+                                + Journaling 📓</span>
+                            <div class="block-detail">Pray then reflect on the day in your journal. Class days
+                                especially have a lot to process.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">10:30 PM</div>
+                        <div class="time-block sleep"><span class="block-dot"></span><span class="block-name">Wind Down
+                                → Bed by 11PM</span>
+                            <div class="block-detail">Hard stop. Protect Wednesday morning.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEDNESDAY — No class -->
+            <div class="schedule-view" id="day-wednesday">
+                <div class="time-blocks">
+                    <div class="time-row">
+                        <div class="time-label">6:00 AM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(255,220,100,0.06);border-color:rgba(255,220,100,0.2)"><span
+                                class="block-dot" style="background:#ffd964"></span><span class="block-name">Fajr Prayer
+                                🤲</span>
+                            <div class="block-detail">Start the day with prayer before everything else.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">6:20 AM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Wake Up +
+                                Brain Dump</span>
+                            <div class="block-detail">5 mins. Write it all out. Then start.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">6:45 AM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(126,232,250,0.06);border-color:rgba(126,232,250,0.15)"><span
+                                class="block-dot" style="background:#7ee8fa"></span><span class="block-name">Meditation
+                                — 10 mins</span>
+                            <div class="block-detail">Every day before work. Non-negotiable.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">7:00 AM</div>
+                        <div class="time-block business"><span class="block-dot"></span><span
+                                class="block-name">Business — Imperial Academy <span
+                                    class="block-tag tag-peak">Peak</span></span>
+                            <div class="block-detail">1 hour. No class today — business gets full peak zone priority.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">8:00 AM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Break +
+                                GF Check-in <span class="block-tag tag-gf">♥</span></span>
+                            <div class="block-detail">Eat, reset. Connect with your girlfriend naturally here.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">8:30 AM</div>
+                        <div class="time-block business"><span class="block-dot"></span><span
+                                class="block-name">Business — Round 2 <span
+                                    class="block-tag tag-peak">Peak</span></span>
+                            <div class="block-detail">Second hour — implement, apply, or go deeper. Don't just consume —
+                                do something with what you've learned.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">9:30 AM</div>
+                        <div class="time-block school"><span class="block-dot"></span><span class="block-name">School
+                                Work</span>
+                            <div class="block-detail">Assignments, revision, prep. Still in your power window.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">11:00 AM</div>
+                        <div class="time-block coding"><span class="block-dot"></span><span class="block-name">Coding
+                                Project</span>
+                            <div class="block-detail">1 hour. Tail end of peak — good for building.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">12:00 PM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Lunch +
+                                GF Check-in <span class="block-tag tag-gf">♥</span></span>
+                            <div class="block-detail">Midday break. Natural connection moment.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">2:00 PM</div>
+                        <div class="time-block lifestyle"><span class="block-dot"></span><span
+                                class="block-name">Exercise</span>
+                            <div class="block-detail">Afternoon physical reset.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">4:00 PM</div>
+                        <div class="time-block lifestyle"><span class="block-dot"></span><span
+                                class="block-name">Reading / Research</span>
+                            <div class="block-detail">Business reading first, then free exploration.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">5:00 PM</div>
+                        <div class="time-block relationship"><span class="block-dot"></span><span
+                                class="block-name">Quality GF Time <span class="block-tag tag-gf">♥</span></span>
+                            <div class="block-detail">Dedicated evening connection. Build the relationship
+                                intentionally.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">6:30 PM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Free Time
+                                / Wind Down</span>
+                            <div class="block-detail">You've earned this. No obligations.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">10:00 PM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(255,220,100,0.06);border-color:rgba(255,220,100,0.2)"><span
+                                class="block-dot" style="background:#ffd964"></span><span class="block-name">Isha Prayer
+                                + Journaling 📓</span>
+                            <div class="block-detail">Pray then journal. Reflect on the day — what moved forward, what
+                                didn't, how you feel.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">10:30 PM</div>
+                        <div class="time-block sleep"><span class="block-dot"></span><span class="block-name">Wind Down
+                                → Bed by 11PM</span>
+                            <div class="block-detail">Thursday is a class day. Protect the morning.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- THURSDAY — Class 9AM–1PM, leave by 7:50AM -->
+            <div class="schedule-view" id="day-thursday">
+                <div class="time-blocks">
+                    <div class="time-row">
+                        <div class="time-label">6:00 AM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(255,220,100,0.06);border-color:rgba(255,220,100,0.2)"><span
+                                class="block-dot" style="background:#ffd964"></span><span class="block-name">Fajr Prayer
+                                🤲</span>
+                            <div class="block-detail">Start the day with prayer — same as Tuesday, ground yourself
+                                before the class day.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">6:20 AM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Wake Up +
+                                Brain Dump</span>
+                            <div class="block-detail">5 mins. Same as Tuesday — clear your head before the busy day.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">6:45 AM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(126,232,250,0.06);border-color:rgba(126,232,250,0.15)"><span
+                                class="block-dot" style="background:#7ee8fa"></span><span class="block-name">Meditation
+                                — 10 mins</span>
+                            <div class="block-detail">Before work, every day. Centers you before a long class morning.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">7:00 AM</div>
+                        <div class="time-block business"><span class="block-dot"></span><span
+                                class="block-name">Business — Imperial Academy <span
+                                    class="block-tag tag-peak">Peak</span></span>
+                            <div class="block-detail">50 mins max before you leave. Focused and intentional — even a
+                                short session compounds over a month.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">7:50 AM</div>
+                        <div class="time-block travel"><span class="block-dot"></span><span class="block-name">Leave for
+                                School</span>
+                            <div class="block-detail">40 min journey + 30 min buffer. Arrive by 8:30 — comfortable
+                                before 9AM class.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">9:00 AM</div>
+                        <div class="time-block school"><span class="block-dot"></span><span class="block-name">Class —
+                                9AM to 1PM</span>
+                            <div class="block-detail">Be present. GF check-in during any breaks between classes.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">1:00 PM</div>
+                        <div class="time-block travel"><span class="block-dot"></span><span class="block-name">Travel
+                                Home</span>
+                            <div class="block-detail">~40 mins. Decompress. Light audio — podcast, music. No pressure.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">2:00 PM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span
+                                class="block-name">Decompress + Eat</span>
+                            <div class="block-detail">Brain is drained after 4hrs of class. Rest first — 30 to 45 mins.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">3:00 PM</div>
+                        <div class="time-block lifestyle"><span class="block-dot"></span><span
+                                class="block-name">Exercise</span>
+                            <div class="block-detail">Body is good — gym now. Physical activity helps mental recovery.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">5:00 PM</div>
+                        <div class="time-block relationship"><span class="block-dot"></span><span
+                                class="block-name">Quality GF Time <span class="block-tag tag-gf">♥</span></span>
+                            <div class="block-detail">Post-gym, recharged. Best time for a real conversation and
+                                connection.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">6:30 PM</div>
+                        <div class="time-block lifestyle"><span class="block-dot"></span><span class="block-name">Light
+                                Reading</span>
+                            <div class="block-detail">Keep it light. Enjoyable reading — no heavy study or business on
+                                class days.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">7:30 PM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Free
+                                Time</span>
+                            <div class="block-detail">Rest. You've done enough.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">10:00 PM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(255,220,100,0.06);border-color:rgba(255,220,100,0.2)"><span
+                                class="block-dot" style="background:#ffd964"></span><span class="block-name">Isha Prayer
+                                + Journaling 📓</span>
+                            <div class="block-detail">Pray then journal. Heavy day — lots to reflect on. Write it out
+                                before sleep.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">10:30 PM</div>
+                        <div class="time-block sleep"><span class="block-dot"></span><span class="block-name">Wind Down
+                                → Bed by 11PM</span>
+                            <div class="block-detail">Friday morning is free — protect it for a strong business session.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FRIDAY — Class 2PM–6PM, leave by 12:50PM -->
+            <div class="schedule-view" id="day-friday">
+                <div class="time-blocks">
+                    <div class="time-row">
+                        <div class="time-label">6:00 AM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(255,220,100,0.06);border-color:rgba(255,220,100,0.2)"><span
+                                class="block-dot" style="background:#ffd964"></span><span class="block-name">Fajr Prayer
+                                🤲</span>
+                            <div class="block-detail">Start the day with prayer. Friday is Jumu'ah — a blessed day.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">6:20 AM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Wake Up +
+                                Brain Dump</span>
+                            <div class="block-detail">5 mins. Morning is free and long today — set the tone right.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">6:45 AM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(126,232,250,0.06);border-color:rgba(126,232,250,0.15)"><span
+                                class="block-dot" style="background:#7ee8fa"></span><span class="block-name">Meditation
+                                — 10 mins</span>
+                            <div class="block-detail">Before work, every day. Friday morning is your best free morning —
+                                start it right.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">7:00 AM</div>
+                        <div class="time-block business"><span class="block-dot"></span><span
+                                class="block-name">Business — Imperial Academy <span
+                                    class="block-tag tag-peak">Peak</span></span>
+                            <div class="block-detail">1 hour. Friday morning is a gift — full peak zone, no class until
+                                afternoon.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">8:00 AM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Break +
+                                GF Check-in <span class="block-tag tag-gf">♥</span></span>
+                            <div class="block-detail">Eat, reset. Natural morning connection moment.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">8:30 AM</div>
+                        <div class="time-block business"><span class="block-dot"></span><span
+                                class="block-name">Business — Round 2 <span
+                                    class="block-tag tag-peak">Peak</span></span>
+                            <div class="block-detail">Second hour — Friday is your best free morning of the week. Use it
+                                for business fully.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">9:30 AM</div>
+                        <div class="time-block coding"><span class="block-dot"></span><span class="block-name">Coding
+                                Project</span>
+                            <div class="block-detail">1 hour. Still in peak zone. Build something meaningful.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">10:30 AM</div>
+                        <div class="time-block school"><span class="block-dot"></span><span class="block-name">School
+                                Prep / Review</span>
+                            <div class="block-detail">Prep for today's class. Review notes, read ahead. Go in ready.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">12:00 PM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Lunch +
+                                GF Check-in <span class="block-tag tag-gf">♥</span></span>
+                            <div class="block-detail">Eat well before heading out. Connect with your girlfriend before
+                                the afternoon.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">12:50 PM</div>
+                        <div class="time-block travel"><span class="block-dot"></span><span class="block-name">Leave for
+                                School</span>
+                            <div class="block-detail">40 min journey + 30 min buffer = leave by 12:50 to arrive by 1:30,
+                                ready for 2PM.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">2:00 PM</div>
+                        <div class="time-block school"><span class="block-dot"></span><span class="block-name">Class —
+                                2PM to 6PM</span>
+                            <div class="block-detail">Friday afternoon class. Be present and engaged.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">6:00 PM</div>
+                        <div class="time-block travel"><span class="block-dot"></span><span class="block-name">Travel
+                                Home</span>
+                            <div class="block-detail">~40 mins back. Decompress — week is almost done.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">7:00 PM</div>
+                        <div class="time-block relationship"><span class="block-dot"></span><span
+                                class="block-name">Quality GF Time <span class="block-tag tag-gf">♥</span></span>
+                            <div class="block-detail">Friday evening — end the week with your girlfriend. No work. Be
+                                present with her.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">9:00 PM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Wind
+                                Down</span>
+                            <div class="block-detail">Easy evening. Week is done. Rest well.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">10:00 PM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(255,220,100,0.06);border-color:rgba(255,220,100,0.2)"><span
+                                class="block-dot" style="background:#ffd964"></span><span class="block-name">Isha Prayer
+                                + Journaling 📓</span>
+                            <div class="block-detail">End of the week — reflect on everything. What moved forward, what
+                                didn't, how you feel going into the weekend.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">10:30 PM</div>
+                        <div class="time-block sleep"><span class="block-dot"></span><span class="block-name">Bed by
+                                11PM</span>
+                            <div class="block-detail">Saturday morning — 1 hour business then vlog day. Protect it.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SATURDAY — Vlog day -->
+            <div class="schedule-view" id="day-saturday">
+                <div class="time-blocks">
+                    <div class="time-row">
+                        <div class="time-label">6:00 AM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(255,220,100,0.06);border-color:rgba(255,220,100,0.2)"><span
+                                class="block-dot" style="background:#ffd964"></span><span class="block-name">Fajr Prayer
+                                🤲</span>
+                            <div class="block-detail">Even on Saturdays. Start every day with prayer.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">7:00 AM</div>
+                        <div class="time-block business"><span class="block-dot"></span><span
+                                class="block-name">Business — 1 Hour</span>
+                            <div class="block-detail">Even on Saturdays. 1 hour then you're completely free. Business
+                                doesn't take weekends off — but it also doesn't take over your weekend.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">8:00 AM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Prep + GF
+                                Check-in <span class="block-tag tag-gf">♥</span></span>
+                            <div class="block-detail">Get ready for your day. Connect with your girlfriend — maybe she
+                                joins you out?</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">9:00 AM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(255,200,71,0.06); border-color:rgba(255,200,71,0.2)"><span
+                                class="block-dot" style="background:#ffc847"></span><span class="block-name">Vlogging
+                                Day — Nature / Out</span>
+                            <div class="block-detail">This is scheduled and intentional. Walk, film, explore. Recharge
+                                creatively. No guilt — this is part of the plan.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">4:00 PM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(255,200,71,0.06); border-color:rgba(255,200,71,0.2)"><span
+                                class="block-dot" style="background:#ffc847"></span><span class="block-name">Edit /
+                                Stream (Optional)</span>
+                            <div class="block-detail">Only if you want to. If you're tired from being out — skip it.
+                                Rest counts too.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">6:00 PM</div>
+                        <div class="time-block relationship"><span class="block-dot"></span><span
+                                class="block-name">Quality GF Time <span class="block-tag tag-gf">♥</span></span>
+                            <div class="block-detail">Saturday evening — dedicated relationship time. Be fully present,
+                                no work.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">10:00 PM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(255,220,100,0.06);border-color:rgba(255,220,100,0.2)"><span
+                                class="block-dot" style="background:#ffd964"></span><span class="block-name">Isha Prayer
+                                + Journaling 📓</span>
+                            <div class="block-detail">Reflect on your day out — what you filmed, how you felt, anything
+                                on your mind. Close the day well.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">10:30 PM</div>
+                        <div class="time-block sleep"><span class="block-dot"></span><span class="block-name">Bed by
+                                11PM</span>
+                            <div class="block-detail">Sunday needs to be sharp — weekly review day.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUNDAY — Review + planning -->
+            <div class="schedule-view" id="day-sunday">
+                <div class="time-blocks">
+                    <div class="time-row">
+                        <div class="time-label">6:00 AM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(255,220,100,0.06);border-color:rgba(255,220,100,0.2)"><span
+                                class="block-dot" style="background:#ffd964"></span><span class="block-name">Fajr Prayer
+                                🤲</span>
+                            <div class="block-detail">Start every day with prayer — Sunday included.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">6:45 AM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(126,232,250,0.06);border-color:rgba(126,232,250,0.15)"><span
+                                class="block-dot" style="background:#7ee8fa"></span><span class="block-name">Meditation
+                                — 10 mins</span>
+                            <div class="block-detail">Even on Sundays. Sets a calm, intentional tone for your review
+                                day.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">7:00 AM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Slow
+                                Morning</span>
+                            <div class="block-detail">Brain dump, tea or coffee, ease in. No rushing on Sundays.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">8:00 AM</div>
+                        <div class="time-block business"><span class="block-dot"></span><span class="block-name">Weekly
+                                Business Review</span>
+                            <div class="block-detail">What did you learn this week? What did you actually implement?
+                                What's the next lesson? 1 hour of reflection + direction.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">9:00 AM</div>
+                        <div class="time-block school"><span class="block-dot"></span><span class="block-name">School
+                                Week Prep</span>
+                            <div class="block-detail">Check what's coming up. Any assignments? Anything due? Get ahead —
+                                not behind.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">10:00 AM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Free /
+                                Rest</span>
+                            <div class="block-detail">Sunday belongs to you. Breathe. Recharge.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">2:00 PM</div>
+                        <div class="time-block lifestyle"><span class="block-dot"></span><span class="block-name">Light
+                                Exercise + Reading</span>
+                            <div class="block-detail">Light movement, then reading. Anything that interests you — no
+                                pressure.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">4:00 PM</div>
+                        <div class="time-block relationship"><span class="block-dot"></span><span
+                                class="block-name">Quality GF Time <span class="block-tag tag-gf">♥</span></span>
+                            <div class="block-detail">Sunday afternoon — quality time before the week starts again.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">5:30 PM</div>
+                        <div class="time-block business"><span class="block-dot"></span><span class="block-name">Week
+                                Ahead Planning</span>
+                            <div class="block-detail">30 mins. Write your 3 most important tasks for the week. Go to
+                                sleep knowing exactly what Monday looks like.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">6:00 PM</div>
+                        <div class="time-block buffer"><span class="block-dot"></span><span class="block-name">Free
+                                Evening</span>
+                            <div class="block-detail">Relax. You're planned and prepared. Enjoy the rest of Sunday.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">10:00 PM</div>
+                        <div class="time-block lifestyle"
+                            style="background:rgba(255,220,100,0.06);border-color:rgba(255,220,100,0.2)"><span
+                                class="block-dot" style="background:#ffd964"></span><span class="block-name">Isha Prayer
+                                + Journaling 📓</span>
+                            <div class="block-detail">Sunday night journal is powerful — you've planned your week, now
+                                close your mind. Write what you're feeling going into Monday.</div>
+                        </div>
+                    </div>
+                    <div class="time-row">
+                        <div class="time-label">10:30 PM</div>
+                        <div class="time-block sleep"><span class="block-dot"></span><span class="block-name">Bed by
+                                11PM</span>
+                            <div class="block-detail">Monday is your best morning. Guard it with your sleep.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            ```
+
+        </div>
+
+        <!-- Weekly rhythm -->
+
+        <div class="section-title">Weekly Rhythm at a Glance</div>
+        <div class="weekly-grid">
+            <div class="week-col">
+                <div class="week-day-label">Mon</div>
+                <div class="week-block b">Biz×2</div>
+                <div class="week-block s">School</div>
+                <div class="week-block c">Code</div>
+                <div class="week-block l">Move</div>
+                <div class="week-block g">GF ♥</div>
+            </div>
+            <div class="week-col">
+                <div class="week-day-label">Tue</div>
+                <div class="week-block b">Biz</div>
+                <div class="week-block t">Travel</div>
+                <div class="week-block s">Class</div>
+                <div class="week-block l">Move</div>
+                <div class="week-block g">GF ♥</div>
+            </div>
+            <div class="week-col">
+                <div class="week-day-label">Wed</div>
+                <div class="week-block b">Biz×2</div>
+                <div class="week-block s">School</div>
+                <div class="week-block c">Code</div>
+                <div class="week-block l">Move</div>
+                <div class="week-block g">GF ♥</div>
+            </div>
+            <div class="week-col">
+                <div class="week-day-label">Thu</div>
+                <div class="week-block b">Biz</div>
+                <div class="week-block t">Travel</div>
+                <div class="week-block s">Class</div>
+                <div class="week-block l">Move</div>
+                <div class="week-block g">GF ♥</div>
+            </div>
+            <div class="week-col">
+                <div class="week-day-label">Fri</div>
+                <div class="week-block b">Biz×2</div>
+                <div class="week-block c">Code</div>
+                <div class="week-block t">Travel</div>
+                <div class="week-block s">Class</div>
+                <div class="week-block g">GF ♥</div>
+            </div>
+            <div class="week-col">
+                <div class="week-day-label">Sat</div>
+                <div class="week-block b">Biz</div>
+                <div class="week-block v">Vlog</div>
+                <div class="week-block v">Out</div>
+                <div class="week-block g">GF ♥</div>
+                <div class="week-block r">Rest</div>
+            </div>
+            <div class="week-col">
+                <div class="week-day-label">Sun</div>
+                <div class="week-block b">Review</div>
+                <div class="week-block s">Prep</div>
+                <div class="week-block g">GF ♥</div>
+                <div class="week-block b">Plan</div>
+                <div class="week-block r">Rest</div>
+            </div>
+        </div>
+
+        <!-- Rules -->
+
+        <div class="section-title">The Rules That Make This Work</div>
+        <div class="monthly-rules">
+            <div class="rule-list">
+                <div class="rule-item">
+                    <div class="rule-num">01</div>
+                    <div class="rule-text"><strong>Brain dump before every work session.</strong> 5 minutes. Write every
+                        unresolved thought — don't organize it, just empty it. Your brain needs to know it's been heard
+                        before it will let you focus.</div>
+                </div>
+                <div class="rule-item">
+                    <div class="rule-num">02</div>
+                    <div class="rule-text"><strong>On class days — don't fight the mental drain.</strong> After 4 hours
+                        of class your brain is cooked. Your body is fine. Go to the gym, eat, decompress. Deep work
+                        after class on Tuesday and Thursday is not realistic and trying to force it will just frustrate
+                        you.</div>
+                </div>
+                <div class="rule-item">
+                    <div class="rule-num">03</div>
+                    <div class="rule-text"><strong>Even 50 minutes of business counts.</strong> On Tue and Thu you only
+                        have 50 mins before leaving. Don't skip it because it's short — 50 mins of focused Imperial
+                        Academy every day adds up to a completed course in weeks.</div>
+                </div>
+                <div class="rule-item">
+                    <div class="rule-num">04</div>
+                    <div class="rule-text"><strong>GF check-ins live in your breaks — not your deep work.</strong>
+                        Multiple check-ins throughout the day is healthy. Keep them in natural breaks: after a focus
+                        block, at lunch, post-gym. That way your relationship gets real attention and your work stays
+                        protected.</div>
+                </div>
+                <div class="rule-item">
+                    <div class="rule-num">05</div>
+                    <div class="rule-text"><strong>Friday morning is gold — don't waste it.</strong> It's your only
+                        weekday with a free morning AND an afternoon class. That means you get a full peak zone before
+                        1PM. Business gets two hours on Fridays. Use them.</div>
+                </div>
+                <div class="rule-item">
+                    <div class="rule-num">06</div>
+                    <div class="rule-text"><strong>11PM is a hard stop. No exceptions.</strong> You told me yourself —
+                        sleeping past midnight costs you half your next day. That's not a theory for you, it's your
+                        lived experience. Protect it.</div>
+                </div>
+                <div class="rule-item">
+                    <div class="rule-num">07</div>
+                    <div class="rule-text"><strong>Sunday planning is non-negotiable.</strong> 30 mins every Sunday.
+                        Write the 3 most important tasks for the week. You go into Monday with direction — not
+                        confusion.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <strong>This is version 2</strong> — updated with your real class schedule (Tue/Thu 9–1, Fri 2–6), travel
+            time accounted for, and your girlfriend properly built into your day. The goal isn't a perfect month. It's a
+            <strong>consistent</strong> one. Even 70% of this system beats 100% effort with no system.
+        </div>
+
+    </div>
+
+    <script>
+        function showDay(id, btn) {
+            document.querySelectorAll('.schedule-view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('day-' + id).classList.add('active');
+            btn.classList.add('active');
+        }
+    </script>
+
+</body>
+
+</html>
